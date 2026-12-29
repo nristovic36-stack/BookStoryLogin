@@ -10,14 +10,10 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
-    public HomePage homePage;
-    public PracticePage practicePage;
-    public LoginPage loginPage;
-    public ProfilePage profilePage;
 
     @BeforeMethod
     public void pageSetUp() {
-        driver.get("https://practicetestautomation.com");
+        driver.navigate().to("https://practicetestautomation.com");
         homePage = new HomePage(driver);
         practicePage = new PracticePage(driver);
         loginPage = new LoginPage(driver);
@@ -37,7 +33,6 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(profilePage.getTitleText(), "Logged In Successfully");
         Assert.assertTrue(profilePage.logOutButton.isDisplayed());
     }
-
 
     @Test(priority = 2)
     public void userCannotLogInWithInvalidUsername() {
